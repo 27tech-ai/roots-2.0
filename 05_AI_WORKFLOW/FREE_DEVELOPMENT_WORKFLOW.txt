@@ -1,0 +1,171 @@
+ROOTS — FREE DEVELOPMENT WORKFLOW
+==================================
+Goal: tsawb ROOTS bla ma tkhlls floss, b tools free w b kharita awaliya lli 3andek.
+
+0. L-QA3IDA LMOHIMMA
+---------------------
+"Free" ma kat3nich nst3mlo kolchi f nafs lwa9t. Khassna nst3mlo minimum dyal
+tools w n9isso kol 7aja. Lkharita l-awaliya ma hiya-ch l-bidaya dyal coding;
+hiya asset khaso inspection, cleanup, optimization w benchmark.
+
+1. TOOLS FREE
+-------------
+- Unity Personal + Unity LTS stable: game engine.
+- Blender: cleanup/optimization/export dyal models w map.
+- Git: version control.
+- GitHub free/private repository ila bghiti backup.
+- VS Code: C# editing.
+- Audacity: cleanup dyal audio.
+- Krita/GIMP: simple textures w UI.
+- OBS: recording playtests.
+- Windows built-in tools: screenshots, zip, file management.
+- AI li 3andek: script generation, code review, debugging, documentation,
+  Blender/Unity assistance.
+
+Mamnouch:
+- pirated software.
+- paid asset packs ila ma kaynch budget.
+- random plugins ma 3arfينch license dyalhom.
+- cloud services b credit card ila kayn free alternative.
+
+2. WORKFLOW DYAL NHAR
+---------------------
+A) Khayar task wa7ed sghir mn ROOTS_AI_BUILD_DIRECTIONS.
+B) 3ti l-AI had info: objective, files allowed, acceptance test, target PC,
+   current errors/logs.
+C) Khlli l-AI y9ra docs relevant 9bel code.
+D) L-AI yktb code/steps, w nta tapply/run/test.
+E) Sjl result: PASS, FAIL, aw BLOCKED.
+F) Commit ghir ila test daz.
+G) Ma tbdach task jdid ila l9dim ma tverifyach.
+
+3. ROLES DYAL L-AI
+------------------
+AI Producer: kayqsm tasks w kay7mi scope.
+AI Unity Programmer: C# systems, scenes, save/load, interaction, UI logic.
+AI Blender/Environment: inspect map, cleanup, colliders, LODs, export.
+AI Story: dialogue, evidence text, objectives, consistency; ma ybddlch canon.
+AI QA: tests, bug reproduction, save/load regression, FPS checks.
+AI Reviewer: code/diff review; ma kay3tبرch feature complete bla build test.
+
+4. KHARITA L-AWALIYA — KIFACH NST3MLOHA
+----------------------------------------
+Lkharita lli 3andek kattsjjel ka SOURCE ASSET / FUTURE MAP, machi final MVP
+bla benchmark.
+
+Step 1: backup
+- Khod copy read-only f folder SourceAssets/Map_Original.
+- Ma tkhddemch 3la l-original مباشرة.
+- Smi versions: Map_Original_01, Map_Clean_01, Map_Optimized_01.
+
+Step 2: inventory
+AI Blender khaso yخرج report:
+- number of objects, triangles, materials, textures, collections, dimensions
+- duplicate meshes, missing textures, hidden objects
+- estimated RAM/VRAM
+- objects li fihom collision risk
+
+Step 3: decide fit
+- MVP y7taj ghir House, exterior path qsir, Records Room, forest path + Cabin.
+- Ma timportich village kamla ila ma 3andhach role f lcase.
+- Khayar pieces mn map b copy/linked collection.
+- Khlli lmap lkbira archived 7tta lgame lMVP ykhdem.
+
+Step 4: cleanup f Blender
+- organize collections.
+- apply safe transforms.
+- merge duplicates ila ma kaynach impact 3la IDs.
+- remove hidden/unneeded objects.
+- reduce grass/vegetation.
+- use shared materials.
+- create simple colliders.
+- create LODs ghir ila profiling kaybayan benefit.
+- preserve backup before every destructive cleanup.
+
+Step 5: export test
+- export small chunk only.
+- import GLB/FBX in Unity test scene.
+- test scale, orientation, materials, colliders, lights.
+- measure FPS/RAM/load; ma t3tamedch 3la l7ess.
+
+Step 6: integrate
+- Ila chunk kay7afed 30 FPS: dkhol l-MVP scene.
+- Ila ma kay7afedch: remove detail/objects, ma tzidch plugins.
+- Story Buildings priority; decorative village ytsenna.
+
+5. FREE ASSET POLICY
+--------------------
+Priority:
+1. Existing map and existing assets li 3andek.
+2. Blender primitives + simple materials.
+3. Unity primitive placeholders.
+4. Self-made assets in Blender/Krita.
+5. CC0/free assets only after license check.
+
+Kol asset khaso record: source, license, author, date, local path, allowed use,
+w attribution needed yes/no.
+
+Mamnouch random assets bla license aw AI assets b rights unclear.
+
+6. FREE AUDIO
+-------------
+- self-recorded sounds.
+- Audacity for trimming/normalization.
+- public-domain/CC0 sounds with license record.
+- prototype y9dr yst3ml placeholders.
+- voice acting machi required; text + subtitles enough.
+- music optional f opening/discovery/ending.
+
+7. FREE AI PRACTICE
+-------------------
+- sft l-AI task wa7ed, machi project kaml f prompt wa7ed.
+- ma tkhllihch ygeneri 100 scripts bla build.
+- ma tkhllihch ydir paid API/dependency.
+- khlli l-AI yktb C# plain w packages minimum.
+- ila AI 3ta paid service, khlliha optional.
+- khlli l-AI y9ra Console errors w ydir smallest fix.
+
+Prompt free:
+"Qra ROOTS_AI_BUILD_DIRECTIONS.txt w l-files relevant.
+Implement only [TASK].
+Change only [FILES].
+No paid tools, no new package unless necessary.
+Return code, changed files, test steps, result, risks.
+Do not expand scope."
+
+8. FREE SCHEDULE
+----------------
+Week 1: Unity project, player/camera, Windows build, FPS/RAM baseline.
+Week 2: greybox House, interaction, drawer/document/cassette.
+Week 3: Evidence, Case File, comparison gate, save/load.
+Week 4: Records Room + Nora + second puzzle.
+Week 5: Cabin + Anika + endings.
+Week 6: blind tests + fix blockers.
+Week 7: optimized map chunks + simple art/audio/accessibility.
+Week 8: QA, fresh install, final Windows build.
+
+Ila task t3tl:
+- nqss location/decoration.
+- ma nzidch systems.
+- ma nchrich tools.
+
+9. DONE CRITERIA
+----------------
+Feature free and complete ila:
+- khddama f Windows build.
+- tested manually.
+- no critical progression bug.
+- save/load correct ila stateful.
+- FPS measured on target PC.
+- no paid dependency.
+- license/source recorded for external asset.
+- changed files and test result documented.
+
+FINAL RECOMMENDATION
+--------------------
+Bda b greybox 7tta t3rf belli lcore game khdama.
+Mn ba3d, dkhol l-kharita awaliya chunk-by-chunk:
+House first, then Records Room/Cabin, w khlli rest archived.
+Had tari9a katstafed mn kharita lli 3andek bla ma tkhlliha tfrd scope
+aw tksser 30 FPS.
+

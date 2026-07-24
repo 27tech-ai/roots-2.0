@@ -1,0 +1,274 @@
+ROOTS — MULTI-AGENT DEVELOPMENT WORKFLOW
+=========================================
+
+Lhadaf:
+Nqssmo lproject 3la 4 agents AI, kol wa7ed 3ando responsibility waD7a,
+files dyalo, w mamnou3 ybddl task dyal agent akhor.
+Nta ma khassekch t3rf programmation; nta kat3ti approvals w katjرب build.
+
+IMPORTANT:
+4 agents ma kaykhdmouch kolhom direct f nafs lfiles f nafs lwa9t.
+Kol agent kaykhdem f branch/workspace dyalo, w l-Integrator howa lli kaydmj.
+Ila ma kaynach Git branches, khlli kol agent y3tik files/patch w ma yktbch
+f project principal.
+
+AGENT 1 — PRODUCER / INTEGRATOR / QA
+-------------------------------------
+Role:
+- howa l-agent lmas2oul 3la ترتيب tasks w دمج l-khadma.
+- kay7mi scope w kay7dded dependencies.
+- kayrun build, tests, FPS, save/load, w progression.
+- kaymerge ghir changes lli dazo acceptance test.
+- kay3tik report sahl: PASS / FAIL / BLOCKED.
+
+Files li y9dr ybddl:
+- Project docs dyal execution.
+- CHANGELOG/STATUS.
+- Test reports.
+- Scene wiring ba3d approval dyal agents.
+
+Mamnou3:
+- ma yktbch story jdida.
+- ma ydirch refactor kbir bla sabab.
+- ma ymergech code ma ttestach.
+- ma ykhllish agents ybddlou nafs file.
+
+Output dyal kol sprint:
+- build link/path
+- tests run
+- errors
+- files merged
+- next task
+
+AGENT 2 — UNITY PROGRAMMER
+--------------------------
+Role:
+- C# systems w Unity architecture.
+- Player/camera, interaction, evidence, objectives, dialogue flags,
+  save/load, scene transition, UI logic.
+- kaykhlli content f ScriptableObjects/data; ma y7ettch story hardcoded f scripts.
+
+Files dyalo:
+Assets/_Project/Scripts/
+Assets/_Project/Tests/
+Assets/_Project/Prefabs/Player.prefab
+Assets/_Project/Data/ (schemas only, maشي story text)
+
+Mamnou3:
+- ma ybddlch story/canon.
+- ma ydirch map modeling.
+- ma yktbch dialogue f code.
+- ma yst3mlch paid packages.
+- ma ybddlch public API bla update l-Integrator.
+
+Dependencies:
+- kay3ti contracts/interfaces l-Content Agent.
+- kaykhddem b placeholder data 9bel ma ytsenna content.
+
+Acceptance:
+- build kaykhdem.
+- tests kayدوزو.
+- save/load kayrj3 state.
+- 30 FPS target kaytb9a possible.
+
+AGENT 3 — STORY / CONTENT / NARRATIVE DESIGN
+-------------------------------------------
+Role:
+- kay7dded canon dyal MVP.
+- dialogue Nora/Anika.
+- evidence text, objectives, hints, documents, cassette, endings.
+- kaydir consistency check m3a original/V2.
+- kay3ti data ready l-Unity (JSON/CSV/ScriptableObject instructions).
+
+Files dyalo:
+Content/
+Docs/Story/
+Assets/_Project/Data/Evidence/
+Assets/_Project/Data/Objectives/
+Assets/_Project/Data/Dialogues/
+Assets/_Project/Data/Puzzles/
+
+Mamnou3:
+- ma yktbch C#.
+- ma ybddlch scenes/layout.
+- ma ydirch 4–6 hours content daba.
+- ma yzidch biological father f MVP bla approval.
+- ma ybddlch technical architecture.
+
+Acceptance:
+- kol clue 3ando source, purpose, unlock, fallback.
+- dialogue kaybddl question/flag.
+- no contradiction f timeline.
+- player y9dr ysali case b Submit aw Keep.
+
+AGENT 4 — BLENDER / ENVIRONMENT / MAP
+-------------------------------------
+Role:
+- kayinspecti l-kharita l-awaliya.
+- backup, cleanup, optimize, split chunks, colliders, LOD, export.
+- kaydir greybox House/Records Room/Cabin ila map ma katsal7ch.
+- kayreporti objects/triangles/materials/FPS risk.
+
+Files dyalo:
+Assets/SourceMap/
+Assets/_Project/Art/
+Assets/_Project/Scenes/Environment/
+Blender working files خارج Unity project ila mumkin.
+Map reports.
+
+Mamnou3:
+- ma ybddlch scripts.
+- ma ybddlch story.
+- ma yimportich lmap lkbira kamla f MVP bla benchmark.
+- ma y7yedch original assets; khass copies/versioning.
+- ma ychrich assets.
+
+Acceptance:
+- scale/orientation correct.
+- colliders kaykhdmou.
+- no missing textures.
+- chunk import kaykhdem f Unity.
+- FPS/RAM measured 3la target PC.
+
+HOW AGENTS KAYT3AMLO M3A B3DIYATHOM
+------------------------------------
+Contract dyal l-Unity Programmer:
+- Interaction IDs
+- Evidence IDs
+- Objective IDs
+- Dialogue flag names
+- Save schema
+- Scene names
+
+Contract dyal Story Agent:
+- ma ybddlch IDs ba3d ma ytsjlo.
+- kol evidence 3ando unique ID.
+- kol dialogue flag 3ando trigger w result.
+
+Contract dyal Map Agent:
+- Stable IDs dyal story objects ma ytbddlouch.
+- kol scene/door/drawer/document 3ando ID.
+- ma ymergech meshes li fihom IDs bla approval.
+
+Contract dyal Integrator:
+- kayverify contracts.
+- kaymerge b tartib:
+  1) Programmer foundation
+  2) Content data
+  3) Map chunks
+  4) scene wiring
+  5) QA/build
+
+TARTIB L-KHDMA
+--------------
+Phase 1:
+Integrator kay9فل scope MVP w kaydir repo/branch rules.
+
+Phase 2:
+Programmer kaybni player + interaction b placeholders.
+Story Agent kaywjd evidence/dialogue data f parallel.
+Map Agent kaydir inventory dyal map, ma kaydkhlch lgame kamla.
+
+Phase 3:
+Integrator kaymerge player/interaction.
+Story Agent kayrbط data b IDs.
+Map Agent kaydkhl House chunk fa9at.
+
+Phase 4:
+Programmer kaybni evidence/case/save.
+Story Agent kay3ti first case content.
+Integrator kaydir first playable House build.
+
+Phase 5:
+Map Agent records/cabin chunks.
+Story Agent Nora/Anika/endings.
+Programmer dialogue flags/scene transitions.
+Integrator kaydir vertical slice build.
+
+Phase 6:
+QA blind tests, FPS, save/load, fresh install.
+
+TASK CARD LI KAYSTA3MLO KOL AGENT
+---------------------------------
+TASK ID:
+AGENT:
+OBJECTIVE:
+READ THESE FILES:
+FILES ALLOWED TO CHANGE:
+FILES FORBIDDEN TO CHANGE:
+DEPENDENCIES:
+ACCEPTANCE TEST:
+OUTPUT:
+KNOWN RISKS:
+STATUS: Pending / In Progress / Review / Testing / Done / Blocked
+
+PROMPT LI T3TI L-AGENT
+----------------------
+" nta Agent [1/2/3/4].
+Khdem ghir f responsibility dyalk.
+Qra files li m3tina.
+Ma tbddlch files forbidden.
+Ma tzidch scope.
+Ila dependency na9sa, report Blocked; ma tkhtr3ch solution.
+F akhir jawab 3tini:
+- files created/changed
+- tests
+- result
+- risks
+- exact next dependency."
+
+RULES L-USER
+------------
+Nta katdir 4 decisions fa9at:
+1) approve canon/scope.
+2) approve merge.
+3) test build w t3ti errors/screenshots.
+4) approve next milestone.
+
+Ma khassekch tصلح code b ydik.
+Ila AI kaytla3 error, copy Console error l-Integrator.
+Ma t3tich l-agents permission yms7o folders aw ydirou destructive changes.
+
+BEST SETUP
+----------
+A7san setup howa:
+- Agent 1: main/orchestrator + QA.
+- Agent 2: Unity Programmer.
+- Agent 3: Story/Content.
+- Agent 4: Blender/Environment.
+
+Ila l-AI platform ma kat9drch branches:
+- khlli ghir Agent 1 yktb f project.
+- l-agents 2–4 y3tiw deliverables f folders منفصلة.
+- Agent 1 howa lli kaymergehom.
+
+LAUNCH ORDER
+------------
+Bda b had 4 prompts, wa7ed b wa7ed:
+1) Agent 1: create plan, contracts, Git safety, task board.
+2) Agent 2: build player/interaction placeholder.
+3) Agent 3: prepare seven evidence records + objectives.
+4) Agent 4: inspect initial map and return optimization report only.
+
+Ma tkhllish 4 agents ybniw simultaneously mn nhar louwel.
+L-ewwel integration checkpoint khas ykoun House greybox playable.
+
+SUCCESS CRITERIA
+----------------
+The system is successful ila:
+- nta kat3ti decisions sgharin, ma katktbch code.
+- kol agent 3aref limits dyalo.
+- one person/agent kaymerge.
+- build playable kaytzed kol sprint.
+- no story contradiction.
+- no file conflicts.
+- no paid dependency.
+- lkhrita l-awaliya katst3ml b benchmark.
+
+FINAL OPINION
+-------------
+Had model a7san mn tkhlli AI wa7ed ydir kolchi bla control.
+Walakin l-secret howa l-Integrator: bla had role, 4 agents ghadi ykhrbou
+larchitecture w y3awdou nafs lkhadma. Nta khallik Producer/decision maker,
+w khlli AI yktb, ytest, yreport, w ystanna approval.
+

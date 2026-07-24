@@ -1,0 +1,445 @@
+ROOTS V2 — AI BUILD DIRECTIONS
+Version: 1.0
+Date: 24/07/2026
+
+PURPOSE
+-------
+Had document howa l-instruction package li t3tih l-AI bach ybni ROOTS V2
+step-by-step. Lhadaf daba howa vertical slice playable 25–40 d9i9a, machi
+lgame lkbira 4–6 hours.
+
+SOURCE OF TRUTH
+---------------
+Qra had l-files 9bel ay implementation:
+1. C:\Users\Hossi\Desktop\roots-main\roots-main\00_MASTER_BIBLE\MASTER_BIBLE.md
+2. C:\Users\Hossi\Desktop\roots-main\roots-main\00_MASTER_BIBLE\02_STORY\STORY.md
+3. C:\Users\Hossi\Desktop\roots-main\roots-main\00_MASTER_BIBLE\05_GAMEPLAY\EVIDENCE_SYSTEM.md
+4. C:\Users\Hossi\Desktop\roots-main\roots-main\00_MASTER_BIBLE\09_TECHNICAL\SAVE_ARCHITECTURE.md
+5. C:\Users\Hossi\Downloads\Root v2\git-root\roots-v2\docs\CANON_AND_CASE.md
+6. C:\Users\Hossi\Downloads\Root v2\git-root\roots-v2\docs\MVP_GDD.md
+7. C:\Users\Hossi\Downloads\Root v2\git-root\roots-v2\docs\TECHNICAL_PLAN.md
+8. C:\Users\Hossi\Downloads\Root v2\git-root\roots-v2\docs\PRODUCTION_PLAN.md
+
+PRIORITY DYAL L-MASADIR
+-----------------------
+Ila kayn conflict:
+1. Had directions (MVP implementation decisions).
+2. V2 docs (case, gameplay, technical).
+3. Original Master Bible (long-term vision).
+4. Any AI suggestion.
+
+CANON DYAL L-MVP
+----------------
+- Name: ROOTS V2.
+- Genre: grounded first-person investigation.
+- Platform: Windows PC.
+- Engine: Unity LTS stable.
+- Target: 30 FPS stable on i5-4460 / 10 GB RAM / integrated graphics.
+- Playtime: 25–40 minutes, complete case.
+- Art: low-poly realistic proportions, simple/hand-painted materials.
+- Dialogue: text + subtitles; voice acting optional.
+- No combat, monsters, ghosts, crafting, survival, loot, chase, open world,
+  NPC schedules, ads, or mandatory Part 2 hook.
+- Player returns to Elias's house after his death.
+- The adoption was legal; a hospital transfer time was falsified after an
+  avoidable delay that caused Mara's death.
+- Main investigation characters: Nora Bell and Dr. Anika Sayeed.
+- Biological father does not appear in the MVP.
+
+MVP LOCATIONS
+-------------
+1. House (main scene)
+2. Short exterior transition
+3. Records room
+4. Short forest path + Anika's cabin
+
+MVP EVIDENCE
+------------
+Critical evidence:
+- Damaged birth certificate with wrong transfer time.
+- Elias cassette: "The date is not the lie. The time is the lie."
+- Photo with maternity ward stamp/code.
+- Refiled VR-17 index entry.
+- Original transfer log.
+- Anika signed statement.
+- Elias unsent letter.
+
+MVP LOOP
+--------
+Explore -> inspect/read/listen -> add evidence -> compare evidence ->
+answer a case question -> unlock dialogue/place -> continue -> choose Submit or Keep.
+
+Non-negotiable:
+- Critical evidence cannot be permanently missed.
+- Case File organizes evidence but does not solve the case automatically.
+- Objectives are questions, not fetch commands.
+- Hints are optional and never reveal the answer immediately.
+
+REPOSITORY RULES
+----------------
+- Before writing anything, verify:
+  git rev-parse --show-toplevel
+- The result must be the ROOTS project folder, not C:\Users\Hossi.
+- Never run git add -A from the home directory.
+- Keep generated files, Library, Temp, Logs, UserSettings, Builds outside Git
+  or in .gitignore.
+- Make one commit after each working milestone.
+- Never overwrite unrelated files.
+- Every AI task must list files changed and tests run.
+
+UNITY FOLDER STRUCTURE
+----------------------
+Create this structure inside the Unity project:
+
+Assets/
+  _Project/
+    Art/
+    Audio/
+    Data/
+      Evidence/
+      Objectives/
+      Dialogues/
+      Puzzles/
+      Scenes/
+    Prefabs/
+    Scenes/
+      Boot.unity
+      House.unity
+      RecordsRoom.unity
+      Cabin.unity
+    Scripts/
+      Core/
+      Input/
+      Interaction/
+      Evidence/
+      Objectives/
+      Dialogue/
+      Save/
+      UI/
+      SceneFlow/
+    UI/
+    Tests/
+  ThirdParty/
+  Editor/
+
+REQUIRED CORE FILES
+-------------------
+Create these files only when their milestone starts. Do not generate empty
+files or speculative systems.
+
+Core:
+- GameBootstrap.cs
+- GameState.cs
+- SceneLoader.cs
+- PauseController.cs
+
+Input/player:
+- PlayerController.cs
+- PlayerLook.cs
+- InputActions.inputactions
+- Player.prefab
+
+Interaction:
+- IInteractable.cs
+- InteractionDetector.cs
+- InteractionPromptUI.cs
+- InspectInteractable.cs
+- PickupInteractable.cs
+- ReadInteractable.cs
+- ListenInteractable.cs
+- OpenInteractable.cs
+- TalkInteractable.cs
+
+Evidence:
+- EvidenceDefinition.cs
+- EvidenceState.cs
+- EvidenceDatabase.cs
+- EvidenceService.cs
+- CaseFileController.cs
+- EvidenceCardUI.cs
+- EvidenceComparison.cs
+- ComparisonGate.cs
+
+Objectives/dialogue:
+- ObjectiveDefinition.cs
+- ObjectiveService.cs
+- DialogueDefinition.cs
+- DialogueRunner.cs
+- DialogueFlags.cs
+- HintService.cs
+
+Save:
+- SaveData.cs
+- SaveSlot.cs
+- SaveService.cs
+- SaveSerializer.cs
+- SaveMigration.cs
+- StableId.cs
+- SaveableObject.cs
+
+Scenes/content:
+- HouseSceneController.cs
+- RecordsRoomController.cs
+- CabinSceneController.cs
+- NoraDialogue.asset
+- AnikaDialogue.asset
+- all EvidenceDefinition assets
+- all PuzzleDefinition assets
+- one ObjectiveDefinition per objective
+
+UI:
+- MainMenuUI.cs
+- PauseMenuUI.cs
+- SettingsUI.cs
+- CaseFileUI.cs
+- DialogueUI.cs
+- DocumentViewerUI.cs
+- SubtitleUI.cs
+- HintUI.cs
+- SaveSlotsUI.cs
+
+TESTS REQUIRED
+--------------
+For each system create tests in Assets/_Project/Tests/:
+- InteractionTests.cs
+- EvidenceTests.cs
+- ComparisonTests.cs
+- DialogueFlagTests.cs
+- SaveLoadTests.cs
+- SceneTransitionTests.cs
+
+Do not mark a task complete without:
+- Edit-mode test where relevant.
+- Play-mode test where relevant.
+- Windows build test.
+- Manual acceptance test on target PC.
+
+IMPLEMENTATION ORDER
+--------------------
+
+MILESTONE 0 — PROJECT SAFETY
+Goal: clean Unity repository.
+Tasks:
+- Verify isolated Git root.
+- Create Unity LTS project.
+- Add .gitignore.
+- Lock Unity version.
+- Create folder structure.
+- Create Boot scene and empty House scene.
+Exit:
+- Project opens cleanly.
+- Windows build succeeds.
+- Git status contains only project files.
+
+MILESTONE 1 — PLAYER VERTICAL TEST
+Goal: player can walk in a greybox.
+Tasks:
+- First-person camera.
+- WASD + mouse look.
+- Esc pause.
+- FOV and sensitivity settings.
+- No sprint unless a test proves traversal needs it.
+Exit:
+- Player walks, stops, looks, pauses.
+- Build runs on target PC.
+- Record FPS, RAM, resolution, load time.
+
+MILESTONE 2 — INTERACTION
+Goal: one complete interaction loop.
+Greybox objects:
+- floor
+- door
+- drawer
+- readable document
+- audio cassette
+Tasks:
+- Raycast interaction, range 2.2m, line of sight.
+- One prompt at a time.
+- Inspect, Read, Listen, Open.
+- Subtle focus reticle.
+Exit:
+- New player understands interaction without guide.
+- Door/drawer/document/cassette all work.
+
+MILESTONE 3 — EVIDENCE + CASE FILE
+Goal: clues persist and can be compared.
+Tasks:
+- Create seven EvidenceDefinition assets.
+- Evidence state: discovered/read.
+- Case File UI with source/date/description.
+- Comparison panel requiring player-selected evidence.
+- Never auto-label a suspect or answer.
+Exit:
+- Save/load preserves discovered/read evidence.
+- A comparison gate unlocks the next objective only after correct pairing.
+
+MILESTONE 4 — OBJECTIVES + DIALOGUE
+Goal: evidence changes questions.
+Tasks:
+- Objective questions:
+  "What is wrong with this record?"
+  "Who moved VR-17?"
+  "What happened during the transfer?"
+- Nora conversation changes after evidence.
+- Anika conversation changes after evidence.
+- Optional 3-level hint after 3 minutes unresolved.
+Exit:
+- Dialogue flags survive scene change and save/load.
+- Hints give direction, not answer.
+
+MILESTONE 5 — SAVE/LOAD
+Goal: no progression loss.
+Save must contain:
+- schema version
+- current scene and spawn point
+- discovered/read evidence IDs
+- objective states
+- puzzle/comparison states
+- dialogue flags
+- state of stable-ID objects
+Rules:
+- three manual slots + one autosave.
+- atomic write: temporary file then replace.
+- preserve corrupt save and offer last autosave.
+- no game logic in UI.
+Exit:
+- Save/load works at scene boundaries and after each critical clue.
+
+MILESTONE 6 — CONTENT
+Scene 1 House:
+- damaged certificate
+- cassette
+- photo
+- Elias key
+- locked desk with VR-17
+- appointment card
+
+Scene 2 RecordsRoom:
+- Nora
+- public index pointing VR-17 to empty file
+- photo code + shelf notation
+- Nora admits redirection
+- cabin lead
+
+Scene 3 Cabin:
+- short forest path
+- Anika
+- original transfer log
+- signed statement
+- Elias unsent letter
+- chronological ordering puzzle
+
+Ending:
+- Submit: send proof to regional review board.
+- Keep: leave proof in Elias's house with personal note.
+- Both endings confirm same facts.
+
+MILESTONE 7 — ACCESSIBILITY / PERFORMANCE
+Tasks:
+- Text size control.
+- 1280x720 and 1920x1080 readability.
+- keyboard rebinding.
+- FOV, sensitivity, audio, display settings.
+- baked lighting and simple colliders.
+- profile development build on target PC.
+Exit:
+- >=30 FPS in each MVP scene.
+- initial load <30 seconds.
+- scene transition <5 seconds.
+- RAM target <2 GB.
+- no progression blocker.
+
+MILESTONE 8 — QA / RELEASE
+Tasks:
+- Three blind playtests without walkthrough.
+- Fresh install test.
+- Save/load regression.
+- Check every critical evidence fallback.
+- Remove debug UI/log spam.
+- Build Windows x86_64.
+- Write known issues report.
+Exit:
+- Three testers can finish with optional hints.
+- No critical or high progression bugs.
+- Build can be installed and launched on target PC.
+
+AI WORK RULES
+-------------
+- Before every task: read relevant source docs and inspect current files.
+- Ask for approval only when a decision changes canon, scope, cost, or external data.
+- Do not invent characters, locations, lore, evidence, or endings.
+- Do not add packages without license/version/test note.
+- Do not write code directly into UI classes if it belongs in a service.
+- Do not use FindObjectOfType as permanent architecture.
+- Use stable IDs for all stateful objects.
+- Use ScriptableObjects for static definitions.
+- Use serializable records for mutable save state.
+- Keep scene-local state scene-local.
+- Add comments only where behavior is non-obvious.
+- Every response to the developer must contain:
+  1. summary
+  2. files created/changed
+  3. tests run and result
+  4. known risks
+  5. next task
+
+WHAT THE AI MUST NOT DO
+-----------------------
+- Do not import the old large village map before benchmark.
+- Do not build 4–6 hour content now.
+- Do not add biological father scene to MVP.
+- Do not add ads, combat, inventory-as-loot, NPC schedules, crafting,
+  weather, localization, achievements, voice dependency, or multiplayer.
+- Do not create huge prompts or documentation instead of a playable test.
+- Do not claim success without a build and acceptance result.
+- Do not mark a milestone approved from a template alone.
+
+TASK PROMPT TEMPLATE
+--------------------
+Use this for every AI task:
+
+TASK ID:
+TITLE:
+MILESTONE:
+OBJECTIVE:
+READ THESE FILES:
+FILES ALLOWED TO CHANGE:
+FILES NOT ALLOWED TO CHANGE:
+IMPLEMENTATION:
+ACCEPTANCE TEST:
+PERFORMANCE TEST:
+SAVE/LOAD IMPACT:
+OUTPUT REQUIRED:
+KNOWN RISKS:
+STOP CONDITION:
+
+Example first task:
+TASK ID: R2-01
+TITLE: Create Unity project and walkable test
+MILESTONE: 1
+OBJECTIVE: Create a clean Windows Unity project with a player, camera, floor,
+door, drawer and document.
+FILES ALLOWED TO CHANGE: Unity project files only.
+ACCEPTANCE TEST: Walk, look, pause, interact with all four objects in build.
+PERFORMANCE TEST: record FPS/RAM/load time on target PC.
+STOP CONDITION: if build does not run or Git root is wrong, stop and report.
+
+FIRST 10 TASKS
+--------------
+1. Verify Git root and create clean Unity project.
+2. Lock Unity LTS and configure Windows build.
+3. Create Boot and House scenes with greybox floor.
+4. Implement player controller and camera.
+5. Implement pause/settings/FOV/sensitivity.
+6. Implement interaction detector and prompt.
+7. Implement door, drawer, document and cassette interactions.
+8. Implement evidence definitions and Case File.
+9. Implement comparison gate and first objective.
+10. Implement atomic save/load and run regression tests.
+
+FINAL RULE
+----------
+The AI's job is to create a small, tested, playable case. Every feature must
+earn its place through a player benefit and an acceptance test. If time or
+performance becomes a problem, delete scope; do not add systems.
+
